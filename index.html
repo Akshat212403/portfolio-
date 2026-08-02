@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshat Verma — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEAE0;
+    --ink:#1C1F1D;
+    --ink-soft:#4A4E48;
+    --teal:#2F544A;
+    --teal-deep:#20362F;
+    --rust:#B2542E;
+    --line:#C9C2B4;
+    --term-bg:#20221D;
+    --term-text:#DCD6C4;
+    --max:840px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  ::selection{ background:var(--teal); color:var(--paper); }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+
+  a{ color:var(--teal); }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; color:var(--ink); margin:0; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--teal);
+    letter-spacing:0.02em;
+  }
+  .eyebrow::before{ content:"$ "; color:var(--rust); }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  header.hero{
+    padding:88px 0 56px;
+  }
+  .term{
+    background:var(--term-bg);
+    color:var(--term-text);
+    border-radius:8px;
+    padding:22px 26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14.5px;
+    line-height:1.75;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,0.45);
+  }
+  .term-bar{
+    display:flex; gap:7px; margin-bottom:16px;
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; background:#565248; }
+  .dot:nth-child(1){ background:#9C5A4C; }
+  .dot:nth-child(2){ background:#9C8B4C; }
+  .dot:nth-child(3){ background:#5C8567; }
+
+  #typed{ white-space:pre-wrap; }
+  .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--term-text);
+    vertical-align:-2px; animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-name{
+    margin-top:34px;
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    line-height:1.05;
+  }
+  .hero-role{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    margin-top:10px;
+    font-family:'Inter';
+  }
+  .hero-links{
+    margin-top:22px;
+    display:flex; gap:18px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+  }
+  .hero-links a{
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    color:var(--ink);
+  }
+  .hero-links a:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:52px 0; border-top:1px solid var(--line); }
+  section h2{ font-size:1.7rem; margin:10px 0 22px; }
+
+  .lede{ color:var(--ink-soft); max-width:60ch; }
+
+  /* education */
+  .edu-card{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:16px; flex-wrap:wrap;
+  }
+  .edu-card h3{ font-size:1.15rem; }
+  .edu-meta{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft); }
+  .coursework{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:4px;
+    color:var(--ink-soft);
+  }
+
+  /* skills */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:22px;
+  }
+  .skill-group h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--rust);
+    margin:0 0 8px;
+    text-transform:lowercase;
+  }
+  .skill-group p{ margin:0; color:var(--ink); }
+
+  /* projects */
+  .project{
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .project:last-child{ border-bottom:none; }
+  .project-head{
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:wrap;
+  }
+  .project h3{ font-size:1.25rem; }
+  .project-link{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .project ul{ margin:6px 0 0; padding-left:18px; color:var(--ink-soft); }
+  .project li{ margin-bottom:4px; }
+
+  /* certifications */
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:12px 0; border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-name{ font-weight:500; }
+  .cert-org{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-soft); }
+
+  /* contact / footer */
+  footer{
+    padding:56px 0 70px;
+    border-top:1px solid var(--line);
+  }
+  footer h2{ font-size:1.5rem; margin-bottom:12px; }
+  .contact-row{
+    display:flex; gap:20px; flex-wrap:wrap; margin-top:18px;
+    font-family:'IBM Plex Mono', monospace; font-size:14px;
+  }
+  .contact-row a{ text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; color:var(--ink); }
+  .contact-row a:hover{ color:var(--teal); border-color:var(--teal); }
+  .fine{ margin-top:40px; font-size:12.5px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; }
+
+  @media (max-width:600px){
+    header.hero{ padding:56px 0 40px; }
+    .term{ font-size:13px; padding:18px; }
+    section{ padding:40px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation:none; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="term">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div><span id="typed"></span><span class="cursor"></span></div>
+    </div>
+
+    <h1 class="hero-name">Akshat Verma</h1>
+    <p class="hero-role">CSE undergrad, Shri Ram Institute of Technology — building things with Python, SQL, and a growing interest in how systems talk to each other.</p>
+    <div class="hero-links">
+      <a href="https://github.com/Akshat212403" target="_blank" rel="noopener">github.com/Akshat212403</a>
+      <a href="mailto:vermaakshat476@gmail.com">vermaakshat476@gmail.com</a>
+      <a href="tel:+919303399665">+91 93033 99665</a>
+    </div>
+  </header>
+
+  <section id="education">
+    <p class="eyebrow">education</p>
+    <h2>Where I'm learning this</h2>
+    <div class="edu-card">
+      <div>
+        <h3>Shri Ram Institute of Technology, Sagar M.P.</h3>
+        <p style="margin:4px 0 0; color:var(--ink-soft);">B.Tech, Computer Science &amp; Engineering</p>
+      </div>
+      <div class="edu-meta">Expected 2027</div>
+    </div>
+    <div class="coursework">
+      <span class="chip">Data Structures &amp; Algorithms</span>
+      <span class="chip">Object-Oriented Programming</span>
+      <span class="chip">Database Management Systems</span>
+      <span class="chip">Computer Networks</span>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="eyebrow">skills</p>
+    <h2>What I actually work with</h2>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h4>languages</h4>
+        <p>Python, C/C++, JavaScript, SQL</p>
+      </div>
+      <div class="skill-group">
+        <h4>web</h4>
+        <p>HTML, CSS</p>
+      </div>
+      <div class="skill-group">
+        <h4>databases</h4>
+        <p>PostgreSQL, MySQL</p>
+      </div>
+      <div class="skill-group">
+        <h4>tools</h4>
+        <p>Git, GitHub, Bash</p>
+      </div>
+      <div class="skill-group">
+        <h4>security</h4>
+        <p>Network security fundamentals, threat analysis, risk assessment</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="eyebrow">projects</p>
+    <h2>Things I've built</h2>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>StudyBuddyAI</h3>
+        <a class="project-link" href="https://github.com/Akshat212403" target="_blank" rel="noopener">view on GitHub →</a>
+      </div>
+      <ul>
+        <li>A collaborative study platform for organizing notes and tracking learning progress.</li>
+        <li>AI-assisted tools built in: resource mind maps, flashcard generation, quiz modules.</li>
+        <li>Designed the interface around how students actually move through material, not just where the features sit.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Magazine Club</h3>
+        <a class="project-link" href="https://github.com/Akshat212403" target="_blank" rel="noopener">view on GitHub →</a>
+      </div>
+      <ul>
+        <li>A collaborative platform module for digital magazine creation and distribution, built for a university club.</li>
+        <li>Scalable template architecture, currently awaiting institutional review before deployment.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>AIMeemer — AI-Powered Meme Generator</h3>
+        <a class="project-link" href="https://github.com/Akshat212403" target="_blank" rel="noopener">view on GitHub →</a>
+      </div>
+      <ul>
+        <li>Generates personalized, context-aware memes from user prompts.</li>
+        <li>Responsive frontend with real-time preview and instant sharing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <p class="eyebrow">certifications</p>
+    <h2>Coursework outside the classroom</h2>
+    <ul class="cert-list">
+      <li><span class="cert-name">Cybersecurity Essentials</span><span class="cert-org">Cisco</span></li>
+      <li><span class="cert-name">Introduction to Packet Tracer</span><span class="cert-org">Cisco</span></li>
+      <li><span class="cert-name">Introduction to Cybersecurity</span><span class="cert-org">Cisco</span></li>
+      <li><span class="cert-name">Java Programming Certification</span><span class="cert-org">NPTEL</span></li>
+      <li><span class="cert-name">Entrepreneurship Awareness Drive — Local Startups Meet 2023</span><span class="cert-org">IIT Kharagpur</span></li>
+    </ul>
+  </section>
+
+  <footer id="contact">
+    <p class="eyebrow">contact</p>
+    <h2>Let's talk</h2>
+    <p class="lede">Reply on email or find me on GitHub — I check both.</p>
+    <div class="contact-row">
+      <a href="mailto:vermaakshat476@gmail.com">vermaakshat476@gmail.com</a>
+      <a href="https://github.com/Akshat212403" target="_blank" rel="noopener">GitHub</a>
+      <a href="tel:+919303399665">+91 93033 99665</a>
+    </div>
+    <p class="fine">Sagar, M.P. — built and maintained by Akshat.</p>
+  </footer>
+</div>
+
+<script>
+  const text = "guest@web:~$ whoami\nakshat-verma\nguest@web:~$ cat role.txt\nSoftware Engineer Intern applicant, CSE student, still debugging life";
+  const el = document.getElementById('typed');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced) {
+    el.textContent = text;
+  } else {
+    let i = 0;
+    function type(){
+      if(i <= text.length){
+        el.textContent = text.slice(0, i);
+        i++;
+        setTimeout(type, 18);
+      }
+    }
+    type();
+  }
+</script>
+
+</body>
+                                                                        </html>
